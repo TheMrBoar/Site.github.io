@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>История любви...</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen menu" id="menuScreen">
+    <div class="menu-content">
+      <img class="menu-title" src="Resourses/Menu/title_crop.png" alt="Название игры">
+      <img class="menu-subtitle" src="Resourses/Menu/subtitle_crop.png" alt="Главное меню">
+      <button type="button" class="menu-button" id="startBtn" aria-label="Играть">
+        <img class="btn-layer btn-normal" src="Resourses/Menu/btn_normal.png" alt="">
+        <img class="btn-layer btn-active" src="Resourses/Menu/btn_active.png" alt="">
+        <img class="btn-layer btn-pressed" src="Resourses/Menu/btn_pressed.png" alt="">
+      </button>
+    </div>
+  </div>
+
+  <div class="screen game" id="gameScreen" hidden>
+    <canvas id="game" width="3344" height="1882" aria-label="Игровая карта"></canvas>
+    <div class="coords" id="coords" hidden></div>
+    <div class="memory-modal" id="memoryModal" hidden>
+      <img id="memoryImage" alt="Воспоминание">
+    </div>
+    <div class="ending" id="endingScreen" hidden>
+      <div class="ending-text">
+        <p class="ending-title">с новым годом, кот</p>
+        <p class="ending-poem">пусть этот год будет добрым,<br>пусть исполняются мечты,<br>пусть будет много счастья,<br>любви, улыбок, теплоты</p>
+        <p class="ending-line">я очень рада, что в этом году встретила тебя,<br>ты стал моим самым приятным подарком, и я хочу, чтобы в новом году мы стали ещё счастливее</p>
+        <p class="ending-line">пусть под бой курантов сбудутся все твои желания, а мое, пожалуй, самое простое - чтобы ты был рядом</p>
+        <p class="ending-final">я очень люблю тебя</p>
+      </div>
+    </div>
+    <div class="dpad" aria-label="Управление на сенсорном экране">
+      <button type="button" class="dpad-btn up" data-dir="up">▲</button>
+      <button type="button" class="dpad-btn left" data-dir="left">◀</button>
+      <button type="button" class="dpad-btn down" data-dir="down">▼</button>
+      <button type="button" class="dpad-btn right" data-dir="right">▶</button>
+    </div>
+  </div>
+
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <script src="snow.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

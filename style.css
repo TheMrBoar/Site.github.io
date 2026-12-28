@@ -1,0 +1,238 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10160f;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* --- Главный экран --- */
+.menu {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(rgba(12, 20, 11, 0.48), rgba(12, 20, 11, 0.62)),
+    url('Resourses/Map/Path.jpg') center / cover no-repeat;
+}
+
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 24px;
+}
+
+.menu-title,
+.menu-subtitle {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+}
+
+.menu-title { width: min(74vw, 920px); }
+.menu-subtitle { width: min(52vw, 620px); margin-top: clamp(0px, 1.5vh, 18px); }
+
+.menu-button {
+  position: relative;
+  width: min(56vw, 440px);
+  aspect-ratio: 848 / 462;
+  margin-top: clamp(18px, 5vh, 56px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+  transition: transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-button:hover { transform: scale(1.02); }
+.menu-button:active { transform: scale(0.97); }
+.menu-button:focus-visible { outline: 3px solid #d8ef9e; outline-offset: 6px; border-radius: 16px; }
+
+.btn-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.btn-active, .btn-pressed { opacity: 0; }
+.menu-button:hover .btn-active,
+.menu-button:focus-visible .btn-active { opacity: 1; }
+.menu-button:active .btn-pressed { opacity: 1; }
+
+/* --- Экран воспоминания --- */
+.memory-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 12, 22, 0.82);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  animation: memoryFade 0.18s ease-out;
+}
+
+.memory-modal img {
+  max-width: min(90vw, 760px);
+  max-height: 90vh;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes memoryFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Финальные титры --- */
+.ending {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 32px;
+}
+
+.ending.run {
+  animation: endingDarken 2.8s ease forwards;
+}
+
+.ending-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(18px, 3.2vh, 36px);
+  max-width: min(92vw, 980px);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f4eeea;
+  text-shadow: 0 2px 22px rgba(255, 180, 190, 0.18);
+}
+
+.ending-text p {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ending.run .ending-title { animation: endingLine 1.8s ease forwards 2.0s; }
+.ending.run .ending-poem { animation: endingLine 1.8s ease forwards 3.6s; }
+.ending.run .ending-line:nth-of-type(3) { animation: endingLine 2s ease forwards 5.4s; }
+.ending.run .ending-line:nth-of-type(4) { animation: endingLine 2s ease forwards 7.6s; }
+.ending.run .ending-final { animation: endingLine 2.2s ease forwards 9.8s; }
+
+.ending-title {
+  font-size: clamp(26px, 3.4vw, 42px);
+  color: #f6c1c7;
+  letter-spacing: 0.04em;
+}
+
+.ending-poem {
+  font-size: clamp(19px, 2vw, 28px);
+  line-height: 1.6;
+}
+
+.ending-line {
+  font-size: clamp(16px, 1.65vw, 24px);
+  line-height: 1.6;
+}
+
+.ending-final {
+  font-size: clamp(24px, 2.8vw, 36px);
+  color: #f6c1c7;
+  letter-spacing: 0.03em;
+}
+
+@keyframes endingDarken {
+  from { background-color: rgba(0, 0, 0, 0); }
+  to { background-color: rgba(5, 7, 15, 0.96); }
+}
+
+@keyframes endingLine {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Снежинки поверх всех экранов --- */
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* --- Игровой экран --- */
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.coords {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(16, 22, 35, 0.72);
+  border: 1px solid rgba(196, 214, 160, 0.24);
+  backdrop-filter: blur(6px);
+  color: #dce6f5;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.dpad { display: none; }
+
+@media (pointer: coarse) {
+  .dpad {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(2, 48px);
+    gap: 6px;
+    touch-action: none;
+  }
+  .dpad-btn {
+    border: 1px solid rgba(196, 214, 160, 0.3);
+    background: rgba(20, 28, 19, 0.55);
+    color: #eef2e4;
+    border-radius: 10px;
+    font-size: 16px;
+    touch-action: none;
+  }
+  .dpad-btn:active, .dpad-btn.pressed { background: rgba(168, 201, 107, 0.45); }
+  .coords { right: auto; left: 14px; }
+  .up { grid-column: 2; grid-row: 1; }
+  .left { grid-column: 1; grid-row: 2; }
+  .down { grid-column: 2; grid-row: 2; }
+  .right { grid-column: 3; grid-row: 2; }
+}
